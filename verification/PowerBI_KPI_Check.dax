@@ -1,0 +1,37 @@
+// DAX Query View: run without report filters; then compare with expected_powerbi_kpis.csv.
+// This task did not execute the query in Power BI Desktop.
+
+EVALUATE
+ROW(
+    "Policies", [Policies Sold],
+    "Claims", [Total Claims],
+    "Average Claim Amount", [Average Claim Amount],
+    "Approved Claims", [Approved Claims],
+    "Approval Rate", [Approval Rate],
+    "Fraud Claims", [Fraud Claims],
+    "Fraud Ratio", [Fraud Ratio],
+    "Policy Lapse Rate", [Policy Lapse Rate],
+    "Loss Ratio", [Loss Ratio],
+    "Approved Claim Amount", [Approved Claim Amount],
+    "Premium Sold", [Premium Sold],
+    "Average Processing Days", [Average Processing Days],
+    "Average Satisfaction", [Average Satisfaction]
+)
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Customer_Master'[Region_Clean],
+    "Policies", [Policies Sold],
+    "Claims", [Total Claims],
+    "Average Claim Amount", [Average Claim Amount],
+    "Approved Claims", [Approved Claims],
+    "Approval Rate", [Approval Rate],
+    "Fraud Claims", [Fraud Claims],
+    "Fraud Ratio", [Fraud Ratio],
+    "Policy Lapse Rate", [Policy Lapse Rate],
+    "Loss Ratio", [Loss Ratio],
+    "Approved Claim Amount", [Approved Claim Amount],
+    "Premium Sold", [Premium Sold],
+    "Average Processing Days", [Average Processing Days],
+    "Average Satisfaction", [Average Satisfaction]
+)
+ORDER BY 'Customer_Master'[Region_Clean]

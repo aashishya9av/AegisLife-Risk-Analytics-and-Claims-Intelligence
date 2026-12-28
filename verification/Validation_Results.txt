@@ -1,0 +1,117 @@
+AegisLife offline validation results
+
+PASS | Customer_Master: 6,000 rows
+PASS | Customer_Master: primary key present and unique
+PASS | Customer_Master.Customer_ID: matches Excel export
+PASS | Customer_Master.Full_Name: matches Excel export
+PASS | Customer_Master.Age: matches Excel export
+PASS | Customer_Master.Gender: matches Excel export
+PASS | Customer_Master.Marital_Status: matches Excel export
+PASS | Customer_Master.Occupation: matches Excel export
+PASS | Customer_Master.Region: matches Excel export
+PASS | Customer_Master.Smoking_Status: matches Excel export
+PASS | Customer_Master.Pre_Existing_Illness: matches Excel export
+PASS | Customer_Master.Risk_Score: matches Excel export
+PASS | Customer_Master.Date_Joined: matches Excel export
+PASS | Customer_Master.Validation_Status: matches Excel export
+PASS | Agent_Info: 320 rows
+PASS | Agent_Info: primary key present and unique
+PASS | Agent_Info.Agent_ID: matches Excel export
+PASS | Agent_Info.Region: matches Excel export
+PASS | Agent_Info.Join_Date: matches Excel export
+PASS | Agent_Info.Total_Policies_Sold: matches Excel export
+PASS | Agent_Info.Lapsed_Policies: matches Excel export
+PASS | Agent_Info.Avg_Premium_Sold: matches Excel export
+PASS | Agent_Info.Fraud_Association: matches Excel export
+PASS | Agent_Info.Validation_Status: matches Excel export
+PASS | Policy_Details: 9,500 rows
+PASS | Policy_Details: primary key present and unique
+PASS | Policy_Details.Policy_ID: matches Excel export
+PASS | Policy_Details.Customer_ID: matches Excel export
+PASS | Policy_Details.Product_Type: matches Excel export
+PASS | Policy_Details.Coverage_Amount: matches Excel export
+PASS | Policy_Details.Annual_Premium: matches Excel export
+PASS | Policy_Details.Policy_Start_Date: matches Excel export
+PASS | Policy_Details.Policy_End_Date: matches Excel export
+PASS | Policy_Details.Agent_ID: matches Excel export
+PASS | Policy_Details.Status: matches Excel export
+PASS | Policy_Details.Validation_Status: matches Excel export
+PASS | Claim_History: 4,782 rows
+PASS | Claim_History: primary key present and unique
+PASS | Claim_History.Claim_ID: matches Excel export
+PASS | Claim_History.Policy_ID: matches Excel export
+PASS | Claim_History.Claim_Date: matches Excel export
+PASS | Claim_History.Claim_Amount: matches Excel export
+PASS | Claim_History.Claim_Status: matches Excel export
+PASS | Claim_History.Claim_Type: matches Excel export
+PASS | Claim_History.Fraud_Flag: matches Excel export
+PASS | Claim_History.Days_To_Process: matches Excel export
+PASS | Claim_History.Validation_Status: matches Excel export
+PASS | Customer_Feedback_Surveys: 3,200 rows
+PASS | Customer_Feedback_Surveys: primary key present and unique
+PASS | Customer_Feedback_Surveys.Feedback_ID: matches Excel export
+PASS | Customer_Feedback_Surveys.Customer_ID: matches Excel export
+PASS | Customer_Feedback_Surveys.Date_Submitted: matches Excel export
+PASS | Customer_Feedback_Surveys.Feedback_Text: matches Excel export
+PASS | Customer_Feedback_Surveys.Satisfaction_Score: matches Excel export
+PASS | Customer_Feedback_Surveys.Contacted_Agent: matches Excel export
+PASS | Customer_Feedback_Surveys.Referred_Claim: matches Excel export
+PASS | Customer_Feedback_Surveys.Validation_Status: matches Excel export
+PASS | Every policy has a valid customer
+PASS | Every policy has a valid agent
+PASS | Every loaded claim has a valid policy
+PASS | Every identified feedback has a valid customer
+PASS | 260 anonymous feedback records retained
+PASS | 35 missing claim amounts retained as null
+PASS | 4,101 policy review flags retained
+PASS | 18 excluded claim IDs match unmatched Excel records
+PASS | 25 invalid policy date sequences retained and flagged
+PASS | Independent SQLite vs pandas: policies
+PASS | Independent SQLite vs pandas: claims
+PASS | Independent SQLite vs pandas: average_claim_amount
+PASS | Independent SQLite vs pandas: approved_claims
+PASS | Independent SQLite vs pandas: approval_rate
+PASS | Independent SQLite vs pandas: fraud_claims
+PASS | Independent SQLite vs pandas: fraud_ratio
+PASS | Independent SQLite vs pandas: policy_lapse_rate
+PASS | Independent SQLite vs pandas: earned_premium
+PASS | Independent SQLite vs pandas: approved_claim_amount
+PASS | Baseline loss ratio rounds to 541.79%
+PASS | Strict loss ratio rounds to 542.83%
+PASS | Five hypothesis decisions match reported results
+PASS | Binomial probabilities match slide values
+PASS | Documented agent-master vs linked fraud count discrepancy retained
+PASS | PBIX archive integrity
+PASS | Six dashboard pages present: Executive Dashboard, Regional Manager, Claims Operations, Fraud & Risk, Customer Risk, Sales & Retention
+PASS | Executive report layout has Total Claims reference
+PASS | Executive report layout has Average Claim Amount reference
+PASS | Executive report layout has Approval Rate reference
+PASS | Executive report layout has Fraud Ratio reference
+PASS | Executive report layout has Policy Lapse Rate reference
+PASS | Executive report layout has Loss Ratio reference
+
+Full-snapshot reference KPIs
+customers: 6000
+policies: 9500
+claims: 4782
+average_claim_amount: 1499399.1
+approved_claims: 3072
+approval_rate: 0.6424090338770388
+fraud_claims: 282
+fraud_ratio: 0.05897114178168131
+lapsed_policies: 1515
+policy_lapse_rate: 0.15947368421052632
+claim_frequency: 0.5033684210526316
+premium_sold: 310520098
+approved_claim_amount: 5488088845.0
+earned_premium: 1012958091.5947981
+earned_premium_strict: 1011016420.6132785
+loss_ratio: 5.417883415452628
+loss_ratio_strict: 5.428288535285062
+average_processing_days: 20.443120033458804
+average_satisfaction: 3.5334375
+
+Hypothesis p-values: H1=2.9227873e-11, H2=0.1928017, H3=0.00065163819, H4=3.8969711e-95, H5=5.6199275e-13
+Pearson r=0.104380; binomial probabilities (5, >=10, >=11) = 0.166802, 0.070882, 0.033817
+
+LIMITATION: SQLite and pandas match on offline source calculations. MySQL execution, live Power BI refresh, DAX evaluation and all regional RLS roles require the learner's environment.

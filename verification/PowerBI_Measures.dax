@@ -1,0 +1,43 @@
+// Reference definitions for the existing report measure names.
+// In Desktop, edit/rebind one measure at a time if it differs.
+// Keep all existing visual field names and the table relationships.
+// Requires SQL view pbi_policy_details imported as Policy_Details,
+// including Earned_Premium and Earned_Premium_Strict.
+// These expressions were prepared against the packaged SQL definitions;
+// they have NOT been executed in Power BI Desktop.
+
+Total Claims = COUNTROWS('Claim_History')
+
+Average Claim Amount = AVERAGE('Claim_History'[Claim_Amount])
+
+Approved Claims = CALCULATE([Total Claims], KEEPFILTERS('Claim_History'[Status_Clean] = "Approved"))
+
+Approval Rate = DIVIDE([Approved Claims], [Total Claims])
+
+Fraud Claims = CALCULATE([Total Claims], KEEPFILTERS('Claim_History'[Fraud_Flag] = "Yes"))
+
+Fraud Ratio = DIVIDE([Fraud Claims], [Total Claims])
+
+Policies Sold = DISTINCTCOUNT('Policy_Details'[Policy_ID])
+
+Premium Sold = SUM('Policy_Details'[Annual_Premium])
+
+Lapsed Policies = CALCULATE([Policies Sold], KEEPFILTERS('Policy_Details'[Status] = "Lapsed"))
+
+Policy Lapse Rate = DIVIDE([Lapsed Policies], [Policies Sold])
+
+Claim Frequency = DIVIDE([Total Claims], [Policies Sold])
+
+Approved Claim Amount = CALCULATE(SUM('Claim_History'[Claim_Amount]), KEEPFILTERS('Claim_History'[Status_Clean] = "Approved"))
+
+Earned Premium = SUM('Policy_Details'[Earned_Premium])
+
+Loss Ratio = DIVIDE([Approved Claim Amount], [Earned Premium])
+
+Earned Premium Strict = SUM('Policy_Details'[Earned_Premium_Strict])
+
+Loss Ratio Strict = DIVIDE([Approved Claim Amount], [Earned Premium Strict])
+
+Average Processing Days = AVERAGE('Claim_History'[Days_To_Process])
+
+Average Satisfaction = AVERAGE('Customer_Feedback_Surveys'[Satisfaction_Score])
